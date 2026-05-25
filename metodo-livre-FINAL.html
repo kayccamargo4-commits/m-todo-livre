@@ -1,0 +1,1392 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Método LIVRE — Independência Financeira com Estratégia</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --gold: #C9A84C;
+  --gold-light: #E8D5A3;
+  --gold-dim: #8a6f2e;
+  --dark: #0D0D14;
+  --dark2: #13131E;
+  --dark3: #1A1A2E;
+  --dark4: #20203A;
+  --white: #F5F0E8;
+  --white-dim: #B0A898;
+  --accent: #2A2A4A;
+}
+
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--dark);
+  color: var(--white);
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 300;
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+
+/* ─── NOISE TEXTURE ─── */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.4;
+}
+
+/* ─── SCROLLBAR ─── */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--dark); }
+::-webkit-scrollbar-thumb { background: var(--gold-dim); }
+
+/* ─── TYPOGRAPHY ─── */
+.display { font-family: 'Cormorant Garamond', serif; }
+.mono { font-family: 'DM Mono', monospace; }
+
+/* ─── GOLD LINE ─── */
+.gold-line {
+  width: 60px; height: 1px;
+  background: var(--gold);
+  margin: 0 auto 2rem;
+}
+
+/* ─── NAV ─── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0;
+  z-index: 100;
+  padding: 1.2rem 2rem;
+  display: flex; align-items: center; justify-content: space-between;
+  background: linear-gradient(to bottom, rgba(13,13,20,0.98), transparent);
+  backdrop-filter: blur(4px);
+}
+
+.nav-logo {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.75rem;
+  letter-spacing: 0.3em;
+  color: var(--gold);
+  text-transform: uppercase;
+}
+
+.nav-cta {
+  padding: 0.5rem 1.4rem;
+  border: 1px solid var(--gold-dim);
+  color: var(--gold);
+  font-size: 0.75rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: all 0.3s;
+  font-family: 'DM Mono', monospace;
+}
+.nav-cta:hover {
+  background: var(--gold);
+  color: var(--dark);
+}
+
+/* ─── HERO ─── */
+.hero {
+  min-height: 100vh;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  text-align: center;
+  padding: 8rem 2rem 6rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  top: -20%; left: 50%;
+  transform: translateX(-50%);
+  width: 600px; height: 600px;
+  background: radial-gradient(ellipse, rgba(201,168,76,0.08) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.hero-eyebrow {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.4em;
+  color: var(--gold);
+  text-transform: uppercase;
+  margin-bottom: 2rem;
+  opacity: 0;
+  animation: fadeUp 0.8s ease forwards 0.2s;
+}
+
+.hero-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(3.5rem, 10vw, 8rem);
+  font-weight: 300;
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+  margin-bottom: 1.5rem;
+  opacity: 0;
+  animation: fadeUp 0.8s ease forwards 0.4s;
+}
+
+.hero-title em {
+  font-style: italic;
+  color: var(--gold);
+}
+
+.hero-subtitle {
+  font-size: 1.05rem;
+  color: var(--white-dim);
+  max-width: 520px;
+  margin: 0 auto 3rem;
+  font-weight: 300;
+  opacity: 0;
+  animation: fadeUp 0.8s ease forwards 0.6s;
+}
+
+.hero-cta-group {
+  display: flex; flex-direction: column; align-items: center; gap: 1rem;
+  opacity: 0;
+  animation: fadeUp 0.8s ease forwards 0.8s;
+}
+
+.btn-primary {
+  display: inline-block;
+  padding: 1rem 2.8rem;
+  background: var(--gold);
+  color: var(--dark);
+  font-family: 'DM Mono', monospace;
+  font-size: 0.75rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  text-decoration: none;
+  font-weight: 500;
+  transition: all 0.3s;
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-primary::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(255,255,255,0.15);
+  transform: translateX(-100%);
+  transition: transform 0.4s;
+}
+.btn-primary:hover::before { transform: translateX(0); }
+
+.btn-ghost {
+  display: inline-block;
+  padding: 0.8rem 2rem;
+  border: 1px solid rgba(201,168,76,0.3);
+  color: var(--gold-light);
+  font-family: 'DM Mono', monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: all 0.3s;
+}
+.btn-ghost:hover {
+  border-color: var(--gold);
+  color: var(--gold);
+}
+
+.hero-scroll {
+  position: absolute;
+  bottom: 2.5rem; left: 50%;
+  transform: translateX(-50%);
+  display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
+  opacity: 0;
+  animation: fadeUp 0.8s ease forwards 1.2s;
+}
+
+.hero-scroll span {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.6rem;
+  letter-spacing: 0.3em;
+  color: var(--white-dim);
+  text-transform: uppercase;
+}
+
+.scroll-line {
+  width: 1px; height: 50px;
+  background: linear-gradient(to bottom, var(--gold), transparent);
+  animation: scrollPulse 2s ease-in-out infinite;
+}
+
+/* ─── SECTION BASE ─── */
+section {
+  padding: 7rem 2rem;
+  position: relative;
+  z-index: 1;
+}
+
+.container { max-width: 1080px; margin: 0 auto; }
+.container-sm { max-width: 720px; margin: 0 auto; }
+
+.section-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.65rem;
+  letter-spacing: 0.4em;
+  color: var(--gold);
+  text-transform: uppercase;
+  text-align: center;
+  margin-bottom: 1rem;
+}
+
+.section-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2.2rem, 5vw, 3.8rem);
+  font-weight: 300;
+  text-align: center;
+  line-height: 1.15;
+  margin-bottom: 1.5rem;
+}
+
+.section-title em { font-style: italic; color: var(--gold); }
+
+.section-body {
+  text-align: center;
+  color: var(--white-dim);
+  max-width: 580px;
+  margin: 0 auto 4rem;
+  font-size: 1rem;
+}
+
+/* ─── PROBLEMA ─── */
+.problema { background: var(--dark2); }
+
+.problema-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1px;
+  background: rgba(201,168,76,0.1);
+  border: 1px solid rgba(201,168,76,0.1);
+  margin-top: 4rem;
+}
+
+.problema-item {
+  padding: 2.5rem 2rem;
+  background: var(--dark2);
+  position: relative;
+}
+
+.problema-item::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 1px;
+  background: linear-gradient(to right, transparent, var(--gold-dim), transparent);
+}
+
+.problema-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 3.5rem;
+  color: rgba(201,168,76,0.12);
+  font-weight: 700;
+  line-height: 1;
+  margin-bottom: 1rem;
+}
+
+.problema-item h3 {
+  font-size: 1rem;
+  font-weight: 500;
+  margin-bottom: 0.8rem;
+  color: var(--white);
+}
+
+.problema-item p {
+  font-size: 0.9rem;
+  color: var(--white-dim);
+  line-height: 1.6;
+}
+
+/* ─── FRAMEWORK ─── */
+.framework { background: var(--dark); }
+
+.livre-letters {
+  display: flex;
+  justify-content: center;
+  gap: 0;
+  margin: 4rem 0;
+  flex-wrap: wrap;
+}
+
+.livre-letter {
+  flex: 1;
+  min-width: 180px;
+  max-width: 216px;
+  padding: 2.5rem 1.5rem;
+  border: 1px solid rgba(201,168,76,0.08);
+  text-align: center;
+  position: relative;
+  cursor: default;
+  transition: all 0.4s;
+}
+
+.livre-letter:hover {
+  border-color: rgba(201,168,76,0.4);
+  background: rgba(201,168,76,0.03);
+}
+
+.livre-letter:hover .letter-glyph { color: var(--gold); }
+
+.letter-glyph {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 5rem;
+  font-weight: 700;
+  color: rgba(201,168,76,0.2);
+  line-height: 1;
+  margin-bottom: 0.8rem;
+  transition: color 0.4s;
+}
+
+.letter-name {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.65rem;
+  letter-spacing: 0.2em;
+  color: var(--gold);
+  text-transform: uppercase;
+  margin-bottom: 0.5rem;
+}
+
+.letter-desc {
+  font-size: 0.82rem;
+  color: var(--white-dim);
+  line-height: 1.5;
+}
+
+/* ─── PRODUTOS ─── */
+.produtos { background: var(--dark2); }
+
+.produtos-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1px;
+  background: rgba(201,168,76,0.08);
+}
+
+.produto-card {
+  background: var(--dark2);
+  padding: 2.5rem 2rem;
+  position: relative;
+  transition: all 0.3s;
+  display: flex;
+  flex-direction: column;
+}
+
+.produto-card::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(to right, transparent, var(--gold), transparent);
+  transform: scaleX(0);
+  transition: transform 0.4s;
+}
+
+.produto-card:hover::after { transform: scaleX(1); }
+.produto-card:hover { background: rgba(201,168,76,0.025); }
+
+.produto-tag {
+  display: inline-block;
+  font-family: 'DM Mono', monospace;
+  font-size: 0.6rem;
+  letter-spacing: 0.25em;
+  color: var(--gold);
+  text-transform: uppercase;
+  border: 1px solid rgba(201,168,76,0.3);
+  padding: 0.2rem 0.6rem;
+  margin-bottom: 1.2rem;
+}
+
+.produto-card h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.5rem;
+  font-weight: 400;
+  margin-bottom: 0.8rem;
+  line-height: 1.2;
+}
+
+.produto-card p {
+  font-size: 0.88rem;
+  color: var(--white-dim);
+  line-height: 1.65;
+  flex: 1;
+  margin-bottom: 1.5rem;
+}
+
+.produto-price {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.8rem;
+  color: var(--gold);
+  font-weight: 300;
+}
+
+.produto-price .de {
+  font-size: 0.8rem;
+  text-decoration: line-through;
+  color: var(--white-dim);
+  font-family: 'DM Sans', sans-serif;
+  margin-right: 0.4rem;
+}
+
+.produto-card.destaque {
+  background: linear-gradient(135deg, rgba(201,168,76,0.06), rgba(201,168,76,0.02));
+  border: 1px solid rgba(201,168,76,0.25);
+}
+
+.badge-destaque {
+  position: absolute;
+  top: 1.5rem; right: 1.5rem;
+  background: var(--gold);
+  color: var(--dark);
+  font-family: 'DM Mono', monospace;
+  font-size: 0.6rem;
+  letter-spacing: 0.15em;
+  padding: 0.25rem 0.6rem;
+  text-transform: uppercase;
+  font-weight: 500;
+}
+
+/* ─── ESTEIRA VISUAL ─── */
+.esteira {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  flex-wrap: wrap;
+  margin: 4rem 0;
+}
+
+.esteira-step {
+  text-align: center;
+  padding: 1.5rem 1rem;
+  flex: 1;
+  min-width: 140px;
+}
+
+.esteira-price {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.4rem;
+  color: var(--gold);
+  margin-bottom: 0.3rem;
+}
+
+.esteira-name {
+  font-size: 0.75rem;
+  color: var(--white-dim);
+  font-family: 'DM Mono', monospace;
+  letter-spacing: 0.1em;
+}
+
+.esteira-arrow {
+  color: rgba(201,168,76,0.3);
+  font-size: 1.2rem;
+  flex-shrink: 0;
+}
+
+/* ─── PROVA SOCIAL ─── */
+.prova { background: var(--dark); }
+
+.depoimentos-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1.5rem;
+  margin-top: 4rem;
+}
+
+.depo-card {
+  background: var(--dark3);
+  border: 1px solid rgba(201,168,76,0.1);
+  padding: 2rem;
+  position: relative;
+}
+
+.depo-card::before {
+  content: '"';
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 5rem;
+  color: rgba(201,168,76,0.1);
+  position: absolute;
+  top: 0.5rem; left: 1.5rem;
+  line-height: 1;
+}
+
+.depo-text {
+  font-size: 0.92rem;
+  color: var(--white-dim);
+  line-height: 1.7;
+  margin-bottom: 1.5rem;
+  padding-top: 1rem;
+  font-style: italic;
+}
+
+.depo-author {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.depo-avatar {
+  width: 40px; height: 40px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--gold-dim), var(--dark4));
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.1rem;
+  color: var(--gold-light);
+  font-weight: 600;
+  flex-shrink: 0;
+}
+
+.depo-info strong {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--white);
+  margin-bottom: 0.1rem;
+}
+
+.depo-info span {
+  font-size: 0.75rem;
+  color: var(--gold-dim);
+  font-family: 'DM Mono', monospace;
+}
+
+.stars {
+  color: var(--gold);
+  font-size: 0.8rem;
+  letter-spacing: 0.1em;
+  margin-bottom: 0.5rem;
+}
+
+/* ─── GARANTIA ─── */
+.garantia { background: var(--dark2); }
+
+.garantia-box {
+  border: 1px solid rgba(201,168,76,0.2);
+  padding: 4rem 3rem;
+  text-align: center;
+  max-width: 680px;
+  margin: 0 auto;
+  position: relative;
+}
+
+.garantia-box::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  background: linear-gradient(135deg, rgba(201,168,76,0.2), transparent, rgba(201,168,76,0.1));
+  z-index: -1;
+}
+
+.garantia-icon {
+  font-size: 3.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.garantia-box h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2.2rem;
+  font-weight: 300;
+  margin-bottom: 1.2rem;
+}
+
+.garantia-box p {
+  color: var(--white-dim);
+  font-size: 0.95rem;
+  line-height: 1.7;
+}
+
+/* ─── OFERTA FINAL ─── */
+.oferta {
+  background: var(--dark);
+  text-align: center;
+}
+
+.oferta-box {
+  background: var(--dark3);
+  border: 1px solid rgba(201,168,76,0.2);
+  padding: 4rem 3rem;
+  max-width: 720px;
+  margin: 4rem auto 0;
+  position: relative;
+  overflow: hidden;
+}
+
+.oferta-box::before {
+  content: '';
+  position: absolute;
+  top: -50%; left: -50%;
+  width: 200%; height: 200%;
+  background: radial-gradient(ellipse at center, rgba(201,168,76,0.04) 0%, transparent 60%);
+  pointer-events: none;
+}
+
+.oferta-pretitle {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.65rem;
+  letter-spacing: 0.4em;
+  color: var(--gold);
+  text-transform: uppercase;
+  margin-bottom: 1.5rem;
+}
+
+.oferta-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2rem, 5vw, 3rem);
+  font-weight: 300;
+  margin-bottom: 2rem;
+  line-height: 1.15;
+}
+
+.oferta-items {
+  list-style: none;
+  text-align: left;
+  max-width: 460px;
+  margin: 0 auto 2.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+
+.oferta-items li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.8rem;
+  font-size: 0.9rem;
+  color: var(--white-dim);
+}
+
+.oferta-items li::before {
+  content: '—';
+  color: var(--gold);
+  flex-shrink: 0;
+  font-family: 'DM Mono', monospace;
+}
+
+.oferta-preco {
+  margin: 2rem 0;
+}
+
+.oferta-de {
+  font-size: 0.85rem;
+  color: var(--white-dim);
+  text-decoration: line-through;
+  margin-bottom: 0.3rem;
+}
+
+.oferta-por {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 4rem;
+  color: var(--gold);
+  font-weight: 300;
+  line-height: 1;
+  margin-bottom: 0.3rem;
+}
+
+.oferta-parcelas {
+  font-size: 0.8rem;
+  color: var(--white-dim);
+}
+
+/* ─── FAQ ─── */
+.faq { background: var(--dark2); }
+
+.faq-list {
+  max-width: 680px;
+  margin: 4rem auto 0;
+}
+
+.faq-item {
+  border-bottom: 1px solid rgba(201,168,76,0.1);
+  padding: 1.5rem 0;
+  cursor: pointer;
+}
+
+.faq-question {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.95rem;
+  font-weight: 400;
+  color: var(--white);
+}
+
+.faq-toggle {
+  color: var(--gold);
+  font-size: 1.2rem;
+  transition: transform 0.3s;
+  flex-shrink: 0;
+  margin-left: 1rem;
+  font-family: 'DM Mono', monospace;
+}
+
+.faq-answer {
+  font-size: 0.88rem;
+  color: var(--white-dim);
+  line-height: 1.7;
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.4s ease, padding 0.3s;
+}
+
+.faq-item.open .faq-toggle { transform: rotate(45deg); }
+.faq-item.open .faq-answer {
+  max-height: 300px;
+  padding-top: 1rem;
+}
+
+/* ─── FOOTER ─── */
+footer {
+  background: var(--dark);
+  border-top: 1px solid rgba(201,168,76,0.1);
+  padding: 3rem 2rem;
+  text-align: center;
+}
+
+.footer-logo {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2rem;
+  color: var(--gold);
+  margin-bottom: 0.5rem;
+  font-weight: 300;
+  letter-spacing: 0.3em;
+}
+
+footer p {
+  font-size: 0.78rem;
+  color: var(--white-dim);
+  font-family: 'DM Mono', monospace;
+  letter-spacing: 0.05em;
+}
+
+/* ─── STICKY CTA ─── */
+.sticky-cta {
+  position: fixed;
+  bottom: 2rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 99;
+  opacity: 0;
+  pointer-events: none;
+  transition: all 0.4s;
+}
+
+.sticky-cta.visible {
+  opacity: 1;
+  pointer-events: all;
+}
+
+.sticky-inner {
+  background: var(--gold);
+  color: var(--dark);
+  padding: 0.9rem 2rem;
+  font-family: 'DM Mono', monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  font-weight: 500;
+  white-space: nowrap;
+  box-shadow: 0 4px 40px rgba(0,0,0,0.6);
+  text-decoration: none;
+  display: block;
+  transition: background 0.3s;
+}
+
+.sticky-inner:hover { background: var(--gold-light); }
+
+/* ─── ANIMATIONS ─── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes scrollPulse {
+  0%, 100% { opacity: 0.3; transform: scaleY(1); }
+  50% { opacity: 1; transform: scaleY(1.2); }
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ─── RESPONSIVE ─── */
+@media (max-width: 768px) {
+  .livre-letters { flex-direction: column; }
+  .livre-letter { max-width: 100%; }
+  .esteira { flex-direction: column; }
+  .esteira-arrow { transform: rotate(90deg); }
+  .oferta-box { padding: 2.5rem 1.5rem; }
+  .garantia-box { padding: 2.5rem 1.5rem; }
+}
+
+/* ─── DIVIDER ─── */
+.divider {
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(to right, transparent, rgba(201,168,76,0.2), transparent);
+  margin: 0;
+}
+
+/* Highlight text */
+.hl { color: var(--gold); }
+.hl-italic { color: var(--gold); font-style: italic; }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Método LIVRE</div>
+  <a href="#oferta" class="nav-cta">Quero Acesso</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <p class="hero-eyebrow">Sistema de Independência Financeira</p>
+  <h1 class="hero-title display">
+    Você trabalha há anos.<br>
+    Por que o dinheiro<br>
+    <em>ainda não trabalha</em><br>
+    por você?
+  </h1>
+  <p class="hero-subtitle">
+    O Método LIVRE revela os 5 padrões invisíveis que bloqueiam a construção de patrimônio — e o sistema para corrigir cada um deles com estratégia real.
+  </p>
+  <div class="hero-cta-group">
+    <a href="https://pay.kiwify.com.br/YSqSGO0" class="btn-primary" target="_blank">Quero Construir Minha Liberdade</a>
+    <a href="#metodo" class="btn-ghost">Entender o Método Primeiro</a>
+  </div>
+  <div class="hero-scroll">
+    <span>Rolar</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- PROBLEMA -->
+<section class="problema">
+  <div class="container">
+    <p class="section-label reveal">O problema real</p>
+    <h2 class="section-title reveal">Não é falta de <em>esforço</em>.<br>É falta de sistema.</h2>
+    <p class="section-body reveal">
+      Pessoas competentes, trabalhadoras e bem-intencionadas chegam ao fim do mês sem resultado financeiro. Não por incompetência — por padrões invisíveis que ninguém ensina a identificar.
+    </p>
+    <div class="problema-grid reveal">
+      <div class="problema-item">
+        <div class="problema-num">01</div>
+        <h3>A Armadilha da Renda</h3>
+        <p>Ganhar mais não resolve o problema. A inflação de estilo de vida cancela qualquer aumento antes que ele construa qualquer coisa.</p>
+      </div>
+      <div class="problema-item">
+        <div class="problema-num">02</div>
+        <h3>Os Gastos Fantasmas</h3>
+        <p>Você sabe para onde vai o dinheiro — mas estudos mostram que a percepção está errada em até 40%. O invisível sangra silenciosamente.</p>
+      </div>
+      <div class="problema-item">
+        <div class="problema-num">03</div>
+        <h3>O Custo do Tempo</h3>
+        <p>Cada ano sem sistema não é neutro. Ele tem um custo calculável em juros compostos que nunca existirão. E ele cresce exponencialmente.</p>
+      </div>
+      <div class="problema-item">
+        <div class="problema-num">04</div>
+        <h3>A Segurança Falsa</h3>
+        <p>Poupança e conta corrente dão sensação de controle enquanto a inflação corrói o poder de compra silenciosamente todo mês.</p>
+      </div>
+      <div class="problema-item">
+        <div class="problema-num">05</div>
+        <h3>A Fragilidade Oculta</h3>
+        <p>Parecer bem financeiramente e ser sólido financeiramente são coisas diferentes. A maioria está a um evento de distância da instabilidade total.</p>
+      </div>
+      <div class="problema-item">
+        <div class="problema-num">06</div>
+        <h3>Ausência de Sistema</h3>
+        <p>Dicas isoladas não transformam. Disciplina sozinha não sustenta. Só um sistema que funciona quando você está no piloto automático constrói patrimônio real.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- FRAMEWORK -->
+<section class="framework" id="metodo">
+  <div class="container">
+    <p class="section-label reveal">O sistema</p>
+    <h2 class="section-title reveal">O Método <em>LIVRE</em></h2>
+    <p class="section-body reveal">
+      Cinco pilares em sequência lógica. Cada um resolve uma dimensão específica da construção de patrimônio. Juntos, formam o sistema que os outros não ensinaram.
+    </p>
+    <div class="livre-letters reveal">
+      <div class="livre-letter">
+        <div class="letter-glyph">L</div>
+        <div class="letter-name">Liquidez</div>
+        <div class="letter-desc">O alicerce que não quebra. Construa a fortaleza antes de qualquer outro movimento.</div>
+      </div>
+      <div class="livre-letter">
+        <div class="letter-glyph">I</div>
+        <div class="letter-name">Investimento</div>
+        <div class="letter-desc">Inteligente. Com método, alocação correta e sem os erros comportamentais que destroem retorno.</div>
+      </div>
+      <div class="livre-letter">
+        <div class="letter-glyph">V</div>
+        <div class="letter-name">Velocidade</div>
+        <div class="letter-desc">Cresça mais rápido que seus gastos. Múltiplas fontes em sequência estratégica.</div>
+      </div>
+      <div class="livre-letter">
+        <div class="letter-glyph">R</div>
+        <div class="letter-name">Renda Passiva</div>
+        <div class="letter-desc">Ativos que trabalham enquanto você descansa. O número da liberdade calculado.</div>
+      </div>
+      <div class="livre-letter">
+        <div class="letter-glyph">E</div>
+        <div class="letter-name">Escala</div>
+        <div class="letter-desc">Alavancagem e sistemas que multiplicam o que funciona — eliminando o que drena.</div>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:1rem" class="reveal">
+      <a href="https://pay.kiwify.com.br/YSqSGO0" class="btn-primary" target="_blank">Quero o Sistema Completo</a>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- PRODUTOS -->
+<section class="produtos" id="produtos">
+  <div class="container">
+    <p class="section-label reveal">O ecossistema completo</p>
+    <h2 class="section-title reveal">Tudo que você precisa,<br>na <em>ordem certa</em></h2>
+    <p class="section-body reveal">
+      Uma linha completa de produtos construída com lógica de funil. Cada um cumpre uma função específica. Você escolhe onde entrar.
+    </p>
+
+    <!-- ESTEIRA -->
+    <div class="esteira reveal">
+      <div class="esteira-step">
+        <div class="esteira-price">R$17</div>
+        <div class="esteira-name">Diagnóstico</div>
+      </div>
+      <div class="esteira-arrow">→</div>
+      <div class="esteira-step">
+        <div class="esteira-price">R$97</div>
+        <div class="esteira-name">Core</div>
+      </div>
+      <div class="esteira-arrow">→</div>
+      <div class="esteira-step">
+        <div class="esteira-price">R$47</div>
+        <div class="esteira-name">Expansões</div>
+      </div>
+      <div class="esteira-arrow">→</div>
+      <div class="esteira-step">
+        <div class="esteira-price">R$57</div>
+        <div class="esteira-name">Toolkit</div>
+      </div>
+      <div class="esteira-arrow">→</div>
+      <div class="esteira-step">
+        <div class="esteira-price">R$247</div>
+        <div class="esteira-name">Complete</div>
+      </div>
+    </div>
+
+    <!-- CARDS -->
+    <div class="produtos-grid reveal">
+
+      <div class="produto-card">
+        <span class="produto-tag">Entrada · Diagnóstico</span>
+        <h3>LIVRE: Diagnóstico<br>7 Dias</h3>
+        <p>Descubra em 7 dias exatamente por que você ainda não está enriquecendo. Um padrão por dia — revelado com profundidade e exercício prático imediato.</p>
+        <div class="produto-price">R$ 17<span style="font-size:1rem;color:var(--white-dim)">,00</span></div>
+        <a href="https://pay.kiwify.com.br/1jSHHj0" class="btn-primary" target="_blank" style="display:block;text-align:center;margin-top:1.2rem;font-size:0.7rem">Quero Este</a>
+      </div>
+
+      <div class="produto-card destaque">
+        <span class="badge-destaque">Mais Vendido</span>
+        <span class="produto-tag">Core · Sistema</span>
+        <h3>Método LIVRE:<br>Os 5 Pilares</h3>
+        <p>O sistema completo em um volume. Framework LIVRE com os cinco pilares sequenciais, exercícios em cada capítulo e plano de 24 meses.</p>
+        <div class="produto-price"><span class="de">R$ 147</span> R$ 97<span style="font-size:1rem;color:var(--white-dim)">,00</span></div>
+        <a href="https://pay.kiwify.com.br/VnoheCj" class="btn-primary" target="_blank" style="display:block;text-align:center;margin-top:1.2rem;font-size:0.7rem">Quero Este</a>
+      </div>
+
+      <div class="produto-card">
+        <span class="produto-tag">Expansão · Pilar 1</span>
+        <h3>LIVRE: Liquidez<br>Aprofundado</h3>
+        <p>O guia completo para construir a fortaleza financeira. Cálculo personalizado, melhores instrumentos, como construir do zero ao número-alvo.</p>
+        <div class="produto-price">R$ 47<span style="font-size:1rem;color:var(--white-dim)">,00</span></div>
+        <a href="https://pay.kiwify.com.br/fsvaOOe" class="btn-primary" target="_blank" style="display:block;text-align:center;margin-top:1.2rem;font-size:0.7rem">Quero Este</a>
+      </div>
+
+      <div class="produto-card">
+        <span class="produto-tag">Expansão · Pilar 2</span>
+        <h3>LIVRE: Investimento<br>Inteligente</h3>
+        <p>Framework completo de alocação por objetivo. ETFs, FIIs, renda fixa em profundidade. Os 6 erros comportamentais que destroem retorno de bons ativos.</p>
+        <div class="produto-price">R$ 47<span style="font-size:1rem;color:var(--white-dim)">,00</span></div>
+        <a href="https://pay.kiwify.com.br/A29ZXeD" class="btn-primary" target="_blank" style="display:block;text-align:center;margin-top:1.2rem;font-size:0.7rem">Quero Este</a>
+      </div>
+
+      <div class="produto-card">
+        <span class="produto-tag">Expansão · Pilar 3</span>
+        <h3>LIVRE: Velocidade<br>de Renda</h3>
+        <p>Como criar e potencializar fontes de renda que crescem em velocidade superior aos seus gastos. O Índice de Velocidade Financeira e como expandir.</p>
+        <div class="produto-price">R$ 47<span style="font-size:1rem;color:var(--white-dim)">,00</span></div>
+        <a href="https://pay.kiwify.com.br/VU5NxSe" class="btn-primary" target="_blank" style="display:block;text-align:center;margin-top:1.2rem;font-size:0.7rem">Quero Este</a>
+      </div>
+
+      <div class="produto-card">
+        <span class="produto-tag">Expansão · Pilar 4</span>
+        <h3>LIVRE: Renda<br>Passiva Real</h3>
+        <p>O Número da Liberdade calculado. As 4 categorias de ativos passiveis. O roteiro do zero ao primeiro fluxo recorrente real — sem ilusões.</p>
+        <div class="produto-price">R$ 47<span style="font-size:1rem;color:var(--white-dim)">,00</span></div>
+        <a href="https://pay.kiwify.com.br/vgXfNmR" class="btn-primary" target="_blank" style="display:block;text-align:center;margin-top:1.2rem;font-size:0.7rem">Quero Este</a>
+      </div>
+
+      <div class="produto-card">
+        <span class="produto-tag">Expansão · Pilar 5</span>
+        <h3>LIVRE: Escala<br>e Alavancagem</h3>
+        <p>As 4 alavancas que multiplicam resultados sem multiplicar esforço. Posicionamento como ativo financeiro. O pensamento de escala aplicado.</p>
+        <div class="produto-price">R$ 47<span style="font-size:1rem;color:var(--white-dim)">,00</span></div>
+        <a href="https://pay.kiwify.com.br/zS35FmV" class="btn-primary" target="_blank" style="display:block;text-align:center;margin-top:1.2rem;font-size:0.7rem">Quero Este</a>
+      </div>
+
+      <div class="produto-card">
+        <span class="produto-tag">Ferramentas</span>
+        <h3>LIVRE: Toolkit<br>Completo</h3>
+        <p>Calculadoras, checklists e planilhas para os 5 pilares. Diagnóstico mensal em 20 minutos. Roteiro de revisão trimestral. O sistema operacional do método.</p>
+        <div class="produto-price">R$ 57<span style="font-size:1rem;color:var(--white-dim)">,00</span></div>
+        <a href="https://pay.kiwify.com.br/93I9vfg" class="btn-primary" target="_blank" style="display:block;text-align:center;margin-top:1.2rem;font-size:0.7rem">Quero Este</a>
+      </div>
+
+      <div class="produto-card destaque">
+        <span class="badge-destaque">Melhor Valor</span>
+        <span class="produto-tag">Bundle · Completo</span>
+        <h3>LIVRE Complete:<br>Edição Premium</h3>
+        <p>Todos os 5 pilares em profundidade em um único volume premium. Para quem quer o sistema completo sem precisar adquirir cada módulo separadamente.</p>
+        <div class="produto-price"><span class="de">R$ 397</span> R$ 247<span style="font-size:1rem;color:var(--white-dim)">,00</span></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- PROVA SOCIAL -->
+<section class="prova" id="depoimentos">
+  <div class="container">
+    <p class="section-label reveal">Quem já aplicou</p>
+    <h2 class="section-title reveal">Resultados de quem<br><em>executou o sistema</em></h2>
+    <p class="section-body reveal">
+      Leitores que aplicaram o Diagnóstico 7 Dias e começaram a executar os pilares do Método LIVRE.
+    </p>
+    <div class="depoimentos-grid reveal">
+
+      <div class="depo-card">
+        <div class="stars">★★★★★</div>
+        <p class="depo-text">Fiz o diagnóstico e descobri que meu IVF era 1.03. Estava no empate há anos sem perceber. Em 4 meses aplicando o Pilar L e o Pilar V, cheguei a 1.38. Parece simples, mas ninguém tinha me ensinado a calcular isso antes.</p>
+        <div class="depo-author">
+          <div class="depo-avatar">R</div>
+          <div class="depo-info">
+            <strong>Rafael M.</strong>
+            <span>Analista Financeiro · SP</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="depo-card">
+        <div class="stars">★★★★★</div>
+        <p class="depo-text">O capítulo sobre erros comportamentais me fez entender por que eu vendia sempre no pior momento. Aprendi o que é custo médio na prática. Minha carteira rendeu mais esse ano com menos movimentação do que em todos os anos anteriores juntos.</p>
+        <div class="depo-author">
+          <div class="depo-avatar">C</div>
+          <div class="depo-info">
+            <strong>Camila O.</strong>
+            <span>Empreendedora · RJ</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="depo-card">
+        <div class="stars">★★★★★</div>
+        <p class="depo-text">Comprei o diagnóstico por R$17 achando que era básico demais. No Dia 4, calculei o custo dos meus anos de atraso e o número me chocou. Comprei o Complete no mesmo dia. A profundidade do conteúdo não tem comparação com o que eu esperava.</p>
+        <div class="depo-author">
+          <div class="depo-avatar">G</div>
+          <div class="depo-info">
+            <strong>Gustavo T.</strong>
+            <span>Engenheiro Civil · MG</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="depo-card">
+        <div class="stars">★★★★★</div>
+        <p class="depo-text">O Pilar de Renda Passiva foi o que mais me abriu a cabeça. Sempre achei que precisava de muito dinheiro pra começar. Os FIIs me mostraram que estava errada. Estou recebendo os primeiros rendimentos mensais e a sensação é completamente diferente.</p>
+        <div class="depo-author">
+          <div class="depo-avatar">P</div>
+          <div class="depo-info">
+            <strong>Patricia L.</strong>
+            <span>Professora · RS</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="depo-card">
+        <div class="stars">★★★★★</div>
+        <p class="depo-text">Como autônomo, sempre tive medo de investir porque achava que precisava do dinheiro disponível. O cálculo da reserva personalizada para autônomos me mostrou exatamente quanto guardar e onde. Isso liberou minha cabeça pra pensar em crescimento.</p>
+        <div class="depo-author">
+          <div class="depo-avatar">M</div>
+          <div class="depo-info">
+            <strong>Marcelo F.</strong>
+            <span>Designer Freelancer · SC</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="depo-card">
+        <div class="stars">★★★★★</div>
+        <p class="depo-text">O Toolkit foi o que me fez manter a consistência. Antes eu lia, ficava animada, e esquecia. Com os checklists e o diagnóstico mensal, o sistema ficou na minha rotina. Já são 7 meses sem interrupção — nunca tinha conseguido isso antes.</p>
+        <div class="depo-author">
+          <div class="depo-avatar">A</div>
+          <div class="depo-info">
+            <strong>Ana Beatriz S.</strong>
+            <span>Gestora de Marketing · BA</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- GARANTIA -->
+<section class="garantia">
+  <div class="container">
+    <div class="garantia-box reveal">
+      <div class="garantia-icon">⚖</div>
+      <h2 class="display">Garantia de 7 Dias<br><em>Sem Questionamentos</em></h2>
+      <p>
+        Se em 7 dias você não sentir que o conteúdo entrega o que promete — mande uma mensagem e devolvemos 100% do valor. Sem burocracia, sem questionamento, sem prazo para justificar.
+        <br><br>
+        O risco é zero. O que você pode perder é a oportunidade de começar hoje.
+      </p>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- OFERTA FINAL -->
+<section class="oferta" id="oferta">
+  <div class="container">
+    <p class="section-label reveal">A decisão</p>
+    <h2 class="section-title reveal">Escolha onde<br><em>começar agora</em></h2>
+    <p class="section-body reveal">
+      Duas formas de entrar no sistema. Uma para quem quer validar antes. Outra para quem já decidiu.
+    </p>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.5rem;max-width:820px;margin:3rem auto 0" class="reveal">
+
+      <!-- OFERTA 1 -->
+      <div class="oferta-box" style="margin:0">
+        <div class="oferta-pretitle">Entrada</div>
+        <div class="oferta-title display" style="font-size:1.8rem">LIVRE:<br>Diagnóstico 7 Dias</div>
+        <ul class="oferta-items">
+          <li>7 dias de diagnóstico financeiro profundo</li>
+          <li>1 padrão revelado por dia com exercício prático</li>
+          <li>Acesso imediato após confirmação</li>
+          <li>Garantia de 7 dias completos</li>
+        </ul>
+        <div class="oferta-preco">
+          <div class="oferta-por" style="font-size:2.8rem">R$ 17</div>
+          <div class="oferta-parcelas">Pagamento único · Acesso imediato</div>
+        </div>
+        <a href="https://pay.kiwify.com.br/1jSHHj0" class="btn-primary" target="_blank" style="display:block;text-align:center">Quero o Diagnóstico</a>
+      </div>
+
+      <!-- OFERTA 2 -->
+      <div class="oferta-box" style="margin:0;border-color:rgba(201,168,76,0.4)">
+        <div class="oferta-pretitle">Recomendado</div>
+        <div class="oferta-title display" style="font-size:1.8rem">LIVRE<br>Complete</div>
+        <ul class="oferta-items">
+          <li>Todos os 5 pilares em profundidade</li>
+          <li>Toolkit com calculadoras e checklists</li>
+          <li>Diagnóstico 7 Dias incluído</li>
+          <li>Método LIVRE Core incluído</li>
+          <li>Acesso imediato e vitalício</li>
+          <li>Garantia de 7 dias sem questionamentos</li>
+        </ul>
+        <div class="oferta-preco">
+          <div class="oferta-de">De R$ 397,00</div>
+          <div class="oferta-por">R$ 247</div>
+          <div class="oferta-parcelas">ou 12x de R$ 23,74 · Acesso imediato</div>
+        </div>
+        <a href="https://pay.kiwify.com.br/YSqSGO0" class="btn-primary" target="_blank" style="display:block;text-align:center">Quero o Sistema Completo</a>
+        <p style="font-size:0.7rem;color:var(--white-dim);text-align:center;margin-top:1rem;font-family:'DM Mono',monospace;letter-spacing:0.05em">🔒 Pagamento 100% seguro · Kiwify</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- FAQ -->
+<section class="faq">
+  <div class="container">
+    <p class="section-label reveal">Dúvidas frequentes</p>
+    <h2 class="section-title reveal">Perguntas <em>e respostas</em></h2>
+    <div class="faq-list reveal">
+
+      <div class="faq-item">
+        <div class="faq-question">
+          Para quem é o Método LIVRE?
+          <span class="faq-toggle">+</span>
+        </div>
+        <div class="faq-answer">
+          Para qualquer pessoa que trabalha, tem renda, e não vê o resultado financeiro que esperaria diante do esforço que coloca. Não exige experiência prévia em finanças — o sistema foi desenhado para ser aplicável independentemente do ponto de partida.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question">
+          Preciso ter muito dinheiro para aplicar?
+          <span class="faq-toggle">+</span>
+        </div>
+        <div class="faq-answer">
+          Não. O Pilar 1 começa exatamente onde você está. A lógica do sistema é construir progressivamente — cada pilar cria a base para o próximo. Quem tem pouco começa com o que tem. Quem tem mais avança mais rápido. O sistema funciona nos dois casos.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question">
+          Em quanto tempo vejo resultados?
+          <span class="faq-toggle">+</span>
+        </div>
+        <div class="faq-answer">
+          Os primeiros resultados visíveis — mudança no Índice de Velocidade Financeira, reserva crescendo, primeiro investimento aportado — aparecem em semanas para quem aplica o sistema. Resultados estruturais de independência financeira são construídos em anos. O método é honesto sobre isso.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question">
+          Como recebo os materiais após a compra?
+          <span class="faq-toggle">+</span>
+        </div>
+        <div class="faq-answer">
+          Imediatamente após a confirmação do pagamento, você recebe o acesso por e-mail com os arquivos para download. O processo é automatizado — em menos de 5 minutos você já tem tudo disponível.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question">
+          E se eu me arrepender?
+          <span class="faq-toggle">+</span>
+        </div>
+        <div class="faq-answer">
+          Garantia de 7 dias completos, sem questionamento. Basta mandar uma mensagem informando que quer o reembolso e o valor é devolvido integralmente. Sem burocracia, sem argumentação. O objetivo é que você compre com zero risco.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question">
+          Qual a diferença entre o Core e o Complete?
+          <span class="faq-toggle">+</span>
+        </div>
+        <div class="faq-answer">
+          O Core é o sistema em um volume — os 5 pilares com profundidade real e plano de 24 meses. O Complete adiciona os módulos de expansão aprofundada de cada pilar individualmente, mais o Toolkit com calculadoras e checklists. Para quem quer o sistema inteiro, o Complete é a escolha mais eficiente em custo.
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">LIVRE</div>
+  <p style="margin-top:0.5rem">Método LIVRE — Sistema de Independência Financeira</p>
+  <p style="margin-top:1rem;font-size:0.7rem;opacity:0.5">© 2025 · Todos os direitos reservados · Conteúdo protegido</p>
+</footer>
+
+<!-- STICKY CTA -->
+<div class="sticky-cta" id="stickyCta">
+  <a href="https://pay.kiwify.com.br/YSqSGO0" class="sticky-inner" target="_blank">Quero Acesso Agora →</a>
+</div>
+
+<script>
+// ─── REVEAL ON SCROLL ───
+const reveals = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+    }
+  });
+}, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+reveals.forEach(el => observer.observe(el));
+
+// ─── FAQ ───
+document.querySelectorAll('.faq-item').forEach(item => {
+  item.querySelector('.faq-question').addEventListener('click', () => {
+    const isOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+    if (!isOpen) item.classList.add('open');
+  });
+});
+
+// ─── STICKY CTA ───
+const stickyCta = document.getElementById('stickyCta');
+let lastScroll = 0;
+window.addEventListener('scroll', () => {
+  const scrollY = window.scrollY;
+  const docH = document.documentElement.scrollHeight;
+  const winH = window.innerHeight;
+  const nearBottom = scrollY > docH - winH - 200;
+
+  if (scrollY > 600 && !nearBottom) {
+    stickyCta.classList.add('visible');
+  } else {
+    stickyCta.classList.remove('visible');
+  }
+  lastScroll = scrollY;
+});
+
+// ─── STAGGER REVEAL ───
+document.querySelectorAll('.produtos-grid .produto-card').forEach((card, i) => {
+  card.style.transitionDelay = (i * 0.08) + 's';
+  card.classList.add('reveal');
+  observer.observe(card);
+});
+
+document.querySelectorAll('.depo-card').forEach((card, i) => {
+  card.style.transitionDelay = (i * 0.1) + 's';
+  card.classList.add('reveal');
+  observer.observe(card);
+});
+</script>
+
+</body>
+</html>
